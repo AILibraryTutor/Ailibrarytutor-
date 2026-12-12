@@ -1231,3 +1231,5 @@ const CHANGES=['Add a profile picture to My Account. It also fills your resume p
   setTimeout(check,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});setInterval(check,600000);
 })();
 </script>
+
+<script>if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
