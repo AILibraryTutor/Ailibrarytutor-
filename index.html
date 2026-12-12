@@ -274,7 +274,7 @@ const IC={
 const svg=(k,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
 /* ---------- state ---------- */
-let S={lang:ld('lang','en'),user:ld('user',null),regs:ld('regs',[]),scores:ld('scores2',{}),ill:ld('ill',[]),fb:ld('fb',[]),qs:ld('qs',[]),resume:ld('resume',null),mtab:'core',fs:ld('fs',16),rp:ld('rp',{}),last:ld('last',null),done:ld('done',[]),certs:ld('certs',{}),passed:ld('passed',{}),cred:ld('cred',null),sess:ld('sess',false),rstep:0,draft:ld('draft',null),editAcc:false,flash:null,moretab:null};
+let S={lang:ld('lang','en'),user:ld('user',null),regs:ld('regs',[]),scores:ld('scores2',{}),ill:ld('ill',[]),fb:ld('fb',[]),qs:ld('qs',[]),resume:ld('resume',null),mtab:'core',fs:ld('fs',16),rp:ld('rp',{}),last:ld('last',null),done:ld('done',[]),certs:ld('certs',{}),passed:ld('passed',{}),cred:ld('cred',null),sess:ld('sess',false),apps:ld('apps',[]),after:null,rstep:0,draft:ld('draft',null),editAcc:false,flash:null,moretab:null};
 const tr=o=>o[S.lang]||o.en;
 function applyLang(){const d=document.documentElement;d.lang=S.lang;d.dir=LANGS[S.lang].dir;sv('lang',S.lang)}
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#app').appendChild(t);setTimeout(()=>t.remove(),2400)}
@@ -726,7 +726,8 @@ function certCard(){
     const st=p?`Passed ${p.pct}%`:S.done.includes(i)?'Attended · exam pending':'Registered · not attended yet';
     const bt=p&&S.certs[i]?`<button class="btn" data-go="cert-${i}">Certificate</button>`:S.done.includes(i)?`<button class="btn alt" data-go="exam-${i}">Take exam</button>`:`<button class="btn alt" data-go="train">Training</button>`;
     return `<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:10px"><span style="min-width:0"><b>${esc(w[0])}</b><br><span class="muted" style="font-size:12px">${st}${p&&S.certs[i]?' · '+esc(S.certs[i].id):''}</span></span>${bt}</div>`}).join('');
-  return `<div class="card"><h3>Workshops and certificates</h3>${rows||'<p class="muted" style="margin:0">Register for a workshop under Training. After you attend it and pass the exam with '+PASS_MARK+'% or more, your certificate appears here.</p>'}</div>`;
+  const crs=S.apps.filter(i=>TRACKS[i]).map(i=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:10px"><span style="min-width:0"><b>${esc(TRACKS[i].t)}</b><br><span class="muted" style="font-size:12px">Applied · ${esc(TRACKS[i].cert)}</span></span></div>`).join('');
+  return `<div class="card"><h3>Workshops and certificates</h3>${crs}${rows||'<p class="muted" style="margin:0">Register for a workshop under Training. After you attend it and pass the exam with '+PASS_MARK+'% or more, your certificate appears here.</p>'}</div>`;
 }
 
 /* ---------- sign in (stored on this device only) ---------- */
@@ -738,7 +739,7 @@ async function pwHash(p,salt){
   catch(e){let h=2166136261;const t=salt+p;for(let r=0;r<2000;r++)for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return 'f1:'+(h>>>0).toString(36)}
 }
 async function makeCred(email,pw){const salt=newSalt();return{email:email.trim().toLowerCase(),salt,hash:await pwHash(pw,salt)}}
-function startSession(){S.sess=true;sv('sess',true)}
+function startSession(){S.sess=true;sv('sess',true);if(S.after){const a=S.after;S.after=null;setTimeout(()=>{location.hash=a},50)}}
 const PWMIN=6;
 function pwBlock(idp,idc){return `<label for="${idp}">Password *</label><input type="password" id="${idp}" autocomplete="new-password" placeholder="At least ${PWMIN} characters"><label for="${idc}">Confirm password *</label><input type="password" id="${idc}" autocomplete="new-password"><label class="chk" for="${idp}s"><input type="checkbox" id="${idp}s"> Show password</label>`}
 function wireShow(idp,idc){const c=$('#'+idp+'s');if(c)c.onchange=()=>{[idp,idc].forEach(i=>{const e=$('#'+i);if(e)e.type=c.checked?'text':'password'})}}
@@ -793,7 +794,7 @@ function acctView(){
   const p2=$('#pc2');if(p2)p2.onclick=()=>{if(ld('consent_use',null)==='yes'){flush();sv('consent_use','no')}else sv('consent_use','yes');route()};
   $('#rs').onclick=()=>{{const o=S.resume||{};S.resume=Object.assign({tpl:o.tpl,pal:o.pal,custom:o.custom,photo:o.photo,s:o.s||''},resumeFrom(u));S.resume.s=o.s||'';}sv('resume',S.resume);S.moretab='cv';location.hash='more'};
   $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(acctText(u));toast('Copied.')}catch(e){toast('Copy is blocked here.')}};
-  let armed=false,tm;$('#dl').onclick=()=>{if(!armed){armed=true;$('#dl').textContent='Tap again to delete everything';$('#dl').style.borderColor='var(--bad)';tm=setTimeout(()=>{armed=false;$('#dl').textContent='Delete account';$('#dl').style.borderColor=''},4000);return}clearTimeout(tm);if(ld('consent_acct',null)==='yes')post({type:'delete',uid:uid()});sv('consent_acct','no');S.user=null;S.regs=[];S.done=[];S.certs={};S.passed={};S.cred=null;S.sess=false;sv('done',[]);sv('certs',{});sv('passed',{});sv('cred',null);sv('sess',false);S.draft=null;sv('user',null);sv('regs',[]);sv('draft',null);route()};
+  let armed=false,tm;$('#dl').onclick=()=>{if(!armed){armed=true;$('#dl').textContent='Tap again to delete everything';$('#dl').style.borderColor='var(--bad)';tm=setTimeout(()=>{armed=false;$('#dl').textContent='Delete account';$('#dl').style.borderColor=''},4000);return}clearTimeout(tm);if(ld('consent_acct',null)==='yes')post({type:'delete',uid:uid()});sv('consent_acct','no');S.user=null;S.regs=[];S.done=[];S.certs={};S.passed={};S.cred=null;S.sess=false;S.apps=[];sv('apps',[]);sv('done',[]);sv('certs',{});sv('passed',{});sv('cred',null);sv('sess',false);S.draft=null;sv('user',null);sv('regs',[]);sv('draft',null);route()};
 }
 function acctForm(){
   const editing=acctOK(S.user);
@@ -962,13 +963,15 @@ R.cert=i=>{
   $('#ci').onclick=()=>done((async()=>{track('certificate',w[0]);const cv=renderCert(d,2);const bl=await new Promise(r=>cv.toBlob(r,'image/png'));return saveFile(fn('.png'),bl)})());
 };
 R.train=()=>{
+  if(!acctOK(S.user)||!S.sess){const has=acctOK(S.user);S.after='train';
+    shell(titleOf('train'),`<div class="card"><h3>${has?'Sign in to see training details':'Create an account to see training details'}</h3><p class="muted" style="margin:0 0 12px">Workshops, certificate courses, applications, exams and your certificates are available inside your free account. ${has?'Sign in with your email and password.':'Fill in your details once, then just sign in next time.'}</p><button class="btn block" data-go="account">${has?'Sign in':'Create account'}</button></div><div class="card"><h3>What you get</h3><ul style="margin:0;padding-inline-start:20px"><li>Workshops for government and private sector library staff</li><li>1 week, 1 month and 3 month certificate courses</li><li>Apply and register from the app</li><li>Exam with an 80% pass mark and a certificate in My Account</li></ul></div>`,'train');return}
   let tab='work';
   const draw=()=>{
     let h='';
     if(tab==='work'){
       h=`<p class="lead">Active training and workshops for library professionals, in the government and private sector. Register through the app. Organisers are paid after the platform's percentage deduction.</p>`+WORKSHOPS.map((w,i)=>{const r=S.regs.includes(i);return `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div style="min-width:0"><h3>${esc(w[0])}</h3><div class="muted" style="font-size:13px">${esc(w[1])}</div></div><span class="chip paid">Paid</span></div><div class="row" style="margin-top:10px"><span class="chip">${esc(w[2])}</span><span class="chip sample">Sample</span><button class="btn ${r?'alt':''}" style="margin-inline-start:auto" data-r="${i}">${r?'Registered ✓':'Register'}</button></div>${r?(S.passed[i]?`<div class="row" style="margin-top:10px"><span class="chip">Passed ${S.passed[i].pct}%</span><button class="btn" style="margin-inline-start:auto" data-go="cert-${i}">View certificate</button></div>`:S.done.includes(i)?`<div class="row" style="margin-top:10px"><span class="chip">Attended</span><button class="btn" style="margin-inline-start:auto" data-go="exam-${i}">Take exam (pass ${PASS_MARK}%)</button></div>`:`<div class="row" style="margin-top:10px"><button class="btn alt block" data-d="${i}">I attended this workshop</button></div>`):''}</div>`}).join('')+`<p class="note">Registration records your interest. Payment is not collected in this version. Reminders go to the email or mobile number on your profile exactly as entered.</p>`;
     }else if(tab==='cert'){
-      h=TRACKS.map((t,i)=>`<details class="card" ${i===0?'open':''}><summary>${esc(t.t)}</summary><div class="in"><div class="row"><span class="chip">${esc(t.lvl)}</span></div><ol style="padding-inline-start:20px;margin:10px 0">${t.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p style="margin:0 0 4px"><b>${esc(t.m)}</b>${t.p?' · '+esc(t.p):''}</p><p style="margin:0 0 8px">Outcome: ${esc(t.o)}</p><span class="chip">${esc(t.cert)}</span></div></details>`).join('')+`<div class="card"><h3>How you earn it</h3><p style="margin:0">MCQs, short quizzes and a final test. Certificates can be verified through email. Top performers receive recognition and awards.</p></div>`;
+      h=TRACKS.map((t,i)=>`<details class="card" ${i===0?'open':''}><summary>${esc(t.t)}</summary><div class="in"><div class="row"><span class="chip">${esc(t.lvl)}</span></div><ol style="padding-inline-start:20px;margin:10px 0">${t.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p style="margin:0 0 4px"><b>${esc(t.m)}</b>${t.p?' · '+esc(t.p):''}</p><p style="margin:0 0 8px">Outcome: ${esc(t.o)}</p><span class="chip">${esc(t.cert)}</span><div class="row" style="margin-top:12px">${S.apps.includes(i)?'<span class="chip">Applied</span><span class="muted" style="font-size:12px">Saved in My Account</span>':`<button class="btn" data-ap="${i}">Apply for this course</button>`}</div></div></details>`).join('')+`<div class="card"><h3>How you earn it</h3><p style="margin:0">MCQs, short quizzes and a final test. Certificates can be verified through email. Top performers receive recognition and awards.</p></div>`;
     }else{
       const u=acctOK(S.user)?S.user:null;
       h=u?`<div class="card"><h3>${esc(u.name)}</h3><div class="muted">${esc(u.mobile)}${u.email?'<br>'+esc(u.email):''}</div><div class="row" style="margin-top:12px"><button class="btn" data-go="account">Open My Account</button></div></div>${S.done.length?`<div class="card"><h3>My certificates</h3>${S.done.filter(i=>WORKSHOPS[i]&&S.certs[i]&&S.passed[i]).map(i=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;margin-bottom:8px"><span style="min-width:0"><b>${esc(WORKSHOPS[i][0])}</b><br><span class="muted" style="font-size:12px">${esc(S.certs[i].id)}</span></span><button class="btn alt" data-go="cert-${i}">View</button></div>`).join('')}</div>`:''}<p class="muted">You have registered for ${S.regs.length} workshop${S.regs.length===1?'':'s'}.</p>`
@@ -976,6 +979,7 @@ R.train=()=>{
     }
     $('#tb').innerHTML=h;
     $$('[data-r]').forEach(b=>b.onclick=()=>{if(!acctOK(S.user)){S.flash='Create your account to register for workshops.';location.hash='account';return}const i=+b.dataset.r;if(S.regs.includes(i)&&S.done.includes(i)){toast('Attended workshops stay registered.');return}S.regs=S.regs.includes(i)?S.regs.filter(x=>x!==i):[...S.regs,i];sv('regs',S.regs);if(S.regs.includes(i))track('workshop',WORKSHOPS[i][0]);draw();});
+    $$('[data-ap]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ap;if(!S.apps.includes(i)){S.apps=[...S.apps,i];sv('apps',S.apps);track('apply','course|'+TRACKS[i].t);toast('Application saved.')}draw()});
     $$('[data-d]').forEach(b=>{let armed=false,tm;b.onclick=()=>{const i=+b.dataset.d;if(!armed){armed=true;b.textContent='Tap again to confirm you attended';tm=setTimeout(()=>{armed=false;b.textContent='I attended this workshop'},4000);return}clearTimeout(tm);if(!S.done.includes(i)){S.done=[...S.done,i];sv('done',S.done)}track('workshop_done',WORKSHOPS[i][0]);location.hash='exam-'+i}});
   };
   const sync=()=>{$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===tab));draw()};
@@ -1209,8 +1213,8 @@ window.addEventListener('hashchange',route);
 route();
 
 /* ---------- update alerts ---------- */
-const APP_VER='2026.12.12-4';
-const CHANGES=['Add a profile picture to My Account. It also fills your resume photo.','Sign in with your email and password. Fill your details once and they are saved on this device.','Certificates are now issued in My Account after you attend a workshop and pass the exam with 80% or more. New modern certificate design.','Resume builder: 4 templates, colour choices, photo upload, objective templates, review, and PDF or image download.','My Account: save your name, contact numbers, education, skills and experience once.','Navigation Hub is the second screen, with all MCQs in one practice tab.','Readable Khattak book and new careers listings.'];
+const APP_VER='2026.12.13-1';
+const CHANGES=['Workshops, certificate courses and applications are now inside your account. Create an account or sign in to see them.','Add a profile picture to My Account. It also fills your resume photo.','Sign in with your email and password. Fill your details once and they are saved on this device.','Certificates are now issued in My Account after you attend a workshop and pass the exam with 80% or more. New modern certificate design.','Resume builder: 4 templates, colour choices, photo upload, objective templates, review, and PDF or image download.','My Account: save your name, contact numbers, education, skills and experience once.','Navigation Hub is the second screen, with all MCQs in one practice tab.','Readable Khattak book and new careers listings.'];
 (function(){
   let pend=null;
   const dismiss=()=>{if(pend){pend.remove();pend=null}sv('seenver',APP_VER);askUse()};
