@@ -1,0 +1,439 @@
+{
+"title": "The Complete Librarian’s Interview Preparation",
+"sub": "Question & Answer Edition",
+"how": [
+"Read the English answer first, then practise it aloud in your own words; do not memorize mechanically.",
+"Verify current policies, standards and database coverage from official sources before an interview.",
+"Use situational questions to demonstrate fairness, confidentiality and professional judgement."
+],
+"checklist": [
+"Review definitions and distinctions between related concepts.",
+"Revise DDC, LCC, UDC, MARC21, RDA, Koha and OPAC.",
+"Know the purpose and scope of major scholarly databases.",
+"Structure scenario answers around policy, fairness, confidentiality and user service.",
+"Do not guess. Explain how you would verify an uncertain fact.",
+"Keep answers concise, accurate and relevant."
+],
+"sections": [
+{
+"n": 1,
+"t": "Library Fundamentals",
+"qs": [
+{
+"n": 1,
+"q": "What is a library?",
+"a": "An organized collection of information resources selected, acquired, organized, preserved and made accessible to users."
+},
+{
+"n": 2,
+"q": "What is LIS?",
+"a": "Library and Information Science studies the organization, management, retrieval, preservation and use of information."
+},
+{
+"n": 3,
+"q": "Differentiate data, information, knowledge and wisdom.",
+"a": "Data are raw facts; information is processed data; knowledge is understanding; wisdom is the sound application of knowledge."
+},
+{
+"n": 4,
+"q": "What are primary, secondary and tertiary sources?",
+"a": "Primary sources provide original evidence; secondary sources analyze primary sources; tertiary sources summarize or organize information."
+}
+]
+},
+{
+"n": 2,
+"t": "History and Pioneers",
+"qs": [
+{
+"n": 5,
+"q": "Who developed DDC?",
+"a": "Melvil Dewey developed the Dewey Decimal Classification, first published in 1876."
+},
+{
+"n": 6,
+"q": "Who was S. R. Ranganathan?",
+"a": "An Indian librarian known for the Five Laws of Library Science and Colon Classification."
+},
+{
+"n": 7,
+"q": "What are incunabula?",
+"a": "Books printed in Europe before 1501."
+},
+{
+"n": 8,
+"q": "Who was Gutenberg?",
+"a": "He developed an influential movable-metal-type printing system in fifteenth-century Europe."
+}
+]
+},
+{
+"n": 3,
+"t": "Cataloguing and Standards",
+"qs": [
+{
+"n": 9,
+"q": "What is cataloguing?",
+"a": "Creating bibliographic records to help users identify, find, select and obtain resources."
+},
+{
+"n": 10,
+"q": "What is MARC21?",
+"a": "A machine-readable format for encoding and exchanging bibliographic and authority data."
+},
+{
+"n": 11,
+"q": "What is RDA?",
+"a": "Resource Description and Access, a standard for describing resources and supporting discovery."
+},
+{
+"n": 12,
+"q": "Name key MARC21 fields.",
+"a": "020 ISBN; 022 ISSN; 082 DDC; 100 author; 245 title; 250 edition; 264 publication; 300 physical description; 650 subject; 856 electronic access."
+},
+{
+"n": 13,
+"q": "Differentiate ISBN, ISSN, DOI and ORCID.",
+"a": "ISBN identifies a book; ISSN a serial; DOI a digital object; ORCID a researcher."
+}
+]
+},
+{
+"n": 4,
+"t": "Classification Systems",
+"qs": [
+{
+"n": 14,
+"q": "Name DDC's ten main classes.",
+"a": "000 General works; 100 Philosophy; 200 Religion; 300 Social sciences; 400 Language; 500 Natural sciences; 600 Technology; 700 Arts; 800 Literature; 900 History and geography."
+},
+{
+"n": 15,
+"q": "What is LCC?",
+"a": "Library of Congress Classification, a major system used by many academic libraries."
+},
+{
+"n": 16,
+"q": "What is UDC?",
+"a": "Universal Decimal Classification, developed by Paul Otlet and Henri La Fontaine based on DDC."
+},
+{
+"n": 17,
+"q": "Explain PMEST.",
+"a": "Personality, Matter, Energy, Space and Time, the five fundamental categories of Colon Classification."
+}
+]
+},
+{
+"n": 5,
+"t": "Collection Development and Serials",
+"qs": [
+{
+"n": 18,
+"q": "What is collection development?",
+"a": "A planned process of assessing needs, selecting, acquiring, evaluating and maintaining library resources."
+},
+{
+"n": 19,
+"q": "Differentiate selection and acquisition.",
+"a": "Selection decides what is needed; acquisition obtains the selected material."
+},
+{
+"n": 20,
+"q": "What is weeding?",
+"a": "Systematic withdrawal of outdated, damaged, unused or irrelevant materials under policy."
+},
+{
+"n": 21,
+"q": "What is a serial?",
+"a": "A continuing publication issued in successive parts, such as a journal or magazine."
+}
+]
+},
+{
+"n": 6,
+"t": "Circulation and Management",
+"qs": [
+{
+"n": 22,
+"q": "What is circulation?",
+"a": "Management of lending, returns, renewals, reservations and overdue materials."
+},
+{
+"n": 23,
+"q": "Explain POSDC.",
+"a": "Planning, Organizing, Staffing, Directing and Controlling."
+},
+{
+"n": 24,
+"q": "What is a library budget?",
+"a": "A financial plan for staffing, collections, services, technology and maintenance."
+}
+]
+},
+{
+"n": 7,
+"t": "Preservation and Reference",
+"qs": [
+{
+"n": 25,
+"q": "Differentiate preservation and conservation.",
+"a": "Preservation is the broad protection strategy; conservation is specific treatment or repair of an item."
+},
+{
+"n": 26,
+"q": "What is reference service?",
+"a": "Assistance that helps users identify their information needs and locate reliable information."
+},
+{
+"n": 27,
+"q": "What is a reference interview?",
+"a": "A conversation to clarify the user's question, scope and preferred information format."
+}
+]
+},
+{
+"n": 8,
+"t": "Research Methodology and Statistics",
+"qs": [
+{
+"n": 28,
+"q": "What is research?",
+"a": "A systematic process of collecting, analyzing and interpreting evidence to answer questions or solve problems."
+},
+{
+"n": 29,
+"q": "Differentiate quantitative and qualitative research.",
+"a": "Quantitative research analyzes numerical data; qualitative research explores experiences and meanings; mixed methods combine both."
+},
+{
+"n": 30,
+"q": "Differentiate method and methodology.",
+"a": "A method is a specific technique; methodology is the overall research logic and design."
+},
+{
+"n": 31,
+"q": "What is a hypothesis?",
+"a": "A testable statement predicting a relationship or difference between variables."
+},
+{
+"n": 32,
+"q": "What is a Likert scale?",
+"a": "An ordered response scale, often ranging from strongly agree to strongly disagree."
+},
+{
+"n": 33,
+"q": "Define mean, median and mode.",
+"a": "Mean is average; median is the middle value; mode is the most frequent value."
+},
+{
+"n": 34,
+"q": "What is correlation?",
+"a": "A measure of the direction and strength of association; it does not by itself prove causation."
+}
+]
+},
+{
+"n": 9,
+"t": "Databases and Bibliometrics",
+"qs": [
+{
+"n": 35,
+"q": "What is Scopus?",
+"a": "A multidisciplinary abstract and citation database used for literature searching and research analysis."
+},
+{
+"n": 36,
+"q": "What is Web of Science?",
+"a": "A curated research platform providing citation indexes and research discovery tools."
+},
+{
+"n": 37,
+"q": "What is PubMed?",
+"a": "A free search resource for biomedical and life sciences literature."
+},
+{
+"n": 38,
+"q": "Compare Scopus and Google Scholar.",
+"a": "Scopus is a curated citation database with defined coverage; Google Scholar is a broad free scholarly search service. Coverage and citation counts differ."
+},
+{
+"n": 39,
+"q": "What is bibliometrics?",
+"a": "Quantitative analysis of publications, citations, authors, journals and research output."
+},
+{
+"n": 40,
+"q": "What is the h-index?",
+"a": "An h-index of h means h publications have each received at least h citations."
+}
+]
+},
+{
+"n": 10,
+"t": "Automation, Koha and Digital Libraries",
+"qs": [
+{
+"n": 41,
+"q": "What is library automation?",
+"a": "Use of computer systems to manage acquisitions, cataloguing, circulation, serials, OPAC and reports."
+},
+{
+"n": 42,
+"q": "What is Koha?",
+"a": "An open-source integrated library system supporting cataloguing, circulation, acquisitions, serials and OPAC."
+},
+{
+"n": 43,
+"q": "What is OPAC?",
+"a": "Online Public Access Catalogue, allowing users to search library holdings online."
+},
+{
+"n": 44,
+"q": "What is an institutional repository?",
+"a": "A digital platform that collects, preserves and provides access to an institution's scholarly output."
+},
+{
+"n": 45,
+"q": "What is Dublin Core?",
+"a": "A metadata vocabulary with 15 core elements for resource description."
+}
+]
+},
+{
+"n": 11,
+"t": "Internet and Information Retrieval",
+"qs": [
+{
+"n": 46,
+"q": "Differentiate HTTP and HTTPS.",
+"a": "HTTPS is HTTP protected by TLS, providing encryption in transit and server authentication."
+},
+{
+"n": 47,
+"q": "What is DNS?",
+"a": "The Domain Name System maps domain names to DNS records, including IP addresses."
+},
+{
+"n": 48,
+"q": "What is an IP address?",
+"a": "An identifier for a network interface; IPv4 uses 32 bits and IPv6 uses 128 bits."
+},
+{
+"n": 49,
+"q": "Explain Boolean operators.",
+"a": "AND narrows; OR broadens; NOT excludes a term where supported."
+},
+{
+"n": 50,
+"q": "Define precision and recall.",
+"a": "Precision is relevant retrieved items divided by all retrieved items. Recall is relevant retrieved items divided by all relevant items available."
+}
+]
+},
+{
+"n": 12,
+"t": "E-resources, Open Access and Copyright",
+"qs": [
+{
+"n": 51,
+"q": "What are electronic resources?",
+"a": "Digital materials such as e-books, e-journals, databases, theses and newspapers."
+},
+{
+"n": 52,
+"q": "Explain Gold, Green and Diamond OA.",
+"a": "Gold makes an article openly available through a journal; Green deposits an allowed version in a repository; Diamond charges neither readers nor authors."
+},
+{
+"n": 53,
+"q": "What is copyright?",
+"a": "Legal rights granted to creators over qualifying original works, subject to exceptions and limitations."
+}
+]
+},
+{
+"n": 13,
+"t": "Artificial Intelligence in Libraries",
+"qs": [
+{
+"n": 54,
+"q": "Differentiate AI, machine learning and deep learning.",
+"a": "AI is the broad field; machine learning learns patterns from data; deep learning uses multi-layer neural networks."
+},
+{
+"n": 55,
+"q": "What is generative AI?",
+"a": "AI that creates text, images, audio, video or code based on learned patterns and prompts."
+},
+{
+"n": 56,
+"q": "What is an AI hallucination?",
+"a": "A plausible-sounding but false or unsupported output, such as a fabricated reference."
+},
+{
+"n": 57,
+"q": "How can AI support libraries?",
+"a": "Chatbots, semantic search, metadata suggestions, translation, accessibility and routine workflows, with human oversight."
+}
+]
+},
+{
+"n": 14,
+"t": "Pakistan Library System and Professional Ethics",
+"qs": [
+{
+"n": 58,
+"q": "Name major types of libraries.",
+"a": "Public, academic, school, special, national and research libraries."
+},
+{
+"n": 59,
+"q": "What is the role of the National Library of Pakistan?",
+"a": "It collects and preserves documentary heritage and supports national bibliographic control."
+},
+{
+"n": 60,
+"q": "What is IFLA?",
+"a": "The International Federation of Library Associations and Institutions, a global library organization."
+},
+{
+"n": 61,
+"q": "Name core librarian ethics.",
+"a": "Confidentiality, equitable access, intellectual freedom, accuracy, impartial service and respect for copyright."
+}
+]
+},
+{
+"n": 15,
+"t": "Practical Scenarios and Mock Interview",
+"qs": [
+{
+"n": 62,
+"q": "A user cannot find a book. What would you do?",
+"a": "Clarify the title or subject, search OPAC, check item status and shelf location, then offer a hold or alternative resource."
+},
+{
+"n": 63,
+"q": "The catalogue system is down. What would you do?",
+"a": "Use the approved downtime procedure, record transactions securely, inform users, contact technical support and reconcile records after restoration."
+},
+{
+"n": 64,
+"q": "A user asks for another person's borrowing history. What would you do?",
+"a": "Protect confidentiality and disclose records only when authorized by law and institutional policy."
+},
+{
+"n": 65,
+"q": "Why is a librarian important in the digital age?",
+"a": "A librarian helps users evaluate credibility, navigate information overload, access reliable resources and develop information literacy."
+},
+{
+"n": 66,
+"q": "Why should we select you?",
+"a": "I can contribute through knowledge of library operations, user-focused service, ethical practice, information retrieval and continuous learning."
+}
+]
+}
+]
+}
