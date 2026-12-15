@@ -1483,7 +1483,7 @@ R.feedback=()=>{
 /* ---------- router ---------- */
 
 /* ---------- optional online sync (Google Sheet) ---------- */
-var SYNC_URL='https://script.google.com/macros/s/AKfycbxOWTXH3a39S8za0TrNQRZVOX4atIf6ilOD_AgJw78wNctaFOJIOawkv1YtKvs_dxFyWg/exec';
+var SYNC_URL='https://script.google.com/macros/s/AKfycbxIaVyiXWtyocNF8CeYyOg1ioQug45hqpaAFtXrYqlEdmb7qbGbt93eTZklj332m8d_Pg/exec';
 var Q=[],lastView='';
 function uid(){var u=ld('uid',null);if(!u){u='u'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);sv('uid',u)}return u}
 function post(p){if(!SYNC_URL)return;try{fetch(SYNC_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(p)}).catch(function(){})}catch(e){}}
