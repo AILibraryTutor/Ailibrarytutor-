@@ -250,7 +250,7 @@ const T={
  pick:{en:'Select language',ur:'زبان منتخب کریں',sd:'ٻولي چونڊيو'},
  welcome:{en:'We are glad to have you in AI Library Tutor',ur:'AI Library Tutor میں آپ کا خیر مقدم ہے',sd:'AI Library Tutor ۾ ڀليڪار'},
  hub:{en:'Navigation Hub',ur:'نیویگیشن حب',sd:'نيويگيشن حب'},
- home:{en:'Home',ur:'ہوم',sd:'گهر'}, read:{en:'Read',ur:'مطالعہ',sd:'پڙهو'}, prac:{en:'Practice',ur:'مشق',sd:'مشق'}, ai:{en:'AI',ur:'اے آئی',sd:'اي آءِ'}, train:{en:'Training',ur:'تربیت',sd:'تربيت'},
+ home:{en:'Home',ur:'ہوم',sd:'گهر'}, read:{en:'Read',ur:'مطالعہ',sd:'پڙهو'}, prac:{en:'Practice',ur:'مشق',sd:'مشق'}, ai:{en:'AI Tools',ur:'اے آئی ٹولز',sd:'اي آءِ ٽولز'}, train:{en:'Training',ur:'تربیت',sd:'تربيت'},
  back:{en:'Back',ur:'واپس',sd:'واپس'},
  acct:{en:'My Account',ur:'میرا اکاؤنٹ',sd:'منهنجو اڪائونٽ'},
  wel:{en:'Welcome',ur:'خوش آمدید',sd:'ڀليڪار'},
@@ -262,7 +262,7 @@ const NAV=[
  ['read',{en:'Reading Mode',ur:'مطالعہ موڈ',sd:'پڙهڻ جو موڊ'},'Books, journals, e-library','open'],
  ['mcq',{en:'MCQs Practice',ur:'ایم سی کیوز کی مشق',sd:'ايم سي ڪيوز مشق'},'10 subject areas','check'],
  ['tech',{en:'Library Management System and Technologies',ur:'لائبریری مینجمنٹ سسٹم اور ٹیکنالوجی',sd:'لائبريري مئنيجمينٽ سسٽم ۽ ٽيڪنالاجي'},'Koha, DSpace and more','chip'],
- ['ai',{en:'Smart Library AI Companion',ur:'اسمارٹ لائبریری اے آئی ساتھی',sd:'اسمارٽ لائبريري اي آءِ ساٿي'},'Ask a word or sentence','spark'],
+ ['ai',{en:'AI Tools',ur:'اے آئی ٹولز',sd:'اي آءِ ٽولز'},'Ask, prompts and AI tool links','spark'],
  ['collab',{en:'Collaborative Project and Partnership',ur:'اشتراک اور شراکت',sd:'ڀائيواري ۽ شراڪت'},'Inter Library Loan','link'],
  ['train',{en:'Training And Workshop',ur:'تربیت اور ورکشاپ',sd:'تربيت ۽ ورڪشاپ'},'Certificates in 1 week to 3 months','cap'],
  ['laws',{en:'Library Laws',ur:'لائبریری قوانین',sd:'لائبريري قانون'},'Five Laws, copyright, privacy','scale'],
@@ -749,12 +749,12 @@ R.tech=()=>{
   shell(titleOf('tech'),`<p class="lead">Software, services and programmes that run modern libraries. Tap one.</p><div class="pill-grid" id="pg">${TECH.map((t,i)=>`<button class="pill" data-i="${i}" aria-pressed="false">${esc(t[0])}</button>`).join('')}</div><div id="td" class="card" style="margin-top:16px" aria-live="polite"><p class="muted" style="margin:0">Select a name to see what it does.</p></div>`,'');
   $$('.pill').forEach(b=>b.onclick=()=>{$$('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b));const t=TECH[b.dataset.i];$('#td').innerHTML=`<h3>${esc(t[0])}</h3><p style="margin:0">${esc(t[1])}</p>`});
 };
-R.ai=()=>{
+function aiAsk(){
   const hist=[];
-  shell(titleOf('ai'),`<div id="chat"><div class="msg a">Hello. Type a library word or a sentence and I will explain it. Try “What is OPAC?” or “Difference between DDC and LCC”.</div></div>
+  $('#aib').innerHTML=`<div id="chat"><div class="msg a">Hello. Type a library word or a sentence and I will explain it. Try “What is OPAC?” or “Difference between DDC and LCC”.</div></div>
    <div class="row" style="margin-bottom:10px">${['What is MARC 21?','Explain weeding','DDC vs LCC'].map(s=>`<button class="pill" data-s="${s}">${s}</button>`).join('')}</div>
    <form id="af" class="row" style="flex-wrap:nowrap"><label for="aq" class="sr" style="position:absolute;left:-9999px">Your question</label><input type="text" id="aq" placeholder="Search a word or sentence" autocomplete="off"><button class="btn" id="ab">Ask</button></form>
-   <p class="note">Answers come from Claude when AI is available. Check important facts against a standard LIS text.</p>`,'ai');
+   <p class="note">Answers come from Claude when AI is available. Check important facts against a standard LIS text.</p>`;
   const chat=$('#chat');
   const add=(c,t)=>{const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);d.scrollIntoView({block:'nearest'});return d};
   const local=q=>{
@@ -777,7 +777,102 @@ R.ai=()=>{
   }
   $('#af').onsubmit=e=>{e.preventDefault();const v=$('#aq').value.trim();if(!v)return;$('#aq').value='';ask(v)};
   $$('[data-s]').forEach(b=>b.onclick=()=>ask(b.dataset.s));
+}
+
+const AIP=[
+['Cataloguing: draft a record','Act as an experienced cataloguer. From the details below, draft a bibliographic description in RDA style with suggested MARC21 fields (245, 264, 300, 650) and one DDC 23 candidate number with a short reason. Mark anything you are unsure of.\n\nTitle: [title]\nAuthor: [author]\nPublisher and year: [publisher, year]\nSummary: [short summary]','Check the DDC number in WebDewey or the schedules before using it.'],
+['Classification: suggest subjects','Suggest 5 subject headings and 8 keywords for a book on [topic]. Give a Library of Congress Subject Headings style term where you know one. Say which ones you are not sure are authorised terms.','Check headings in the authority file.'],
+['Search strategy for a database','Build a Boolean search string for [database, e.g. Scopus] on the topic: [topic]. Give synonyms and related terms for each concept, combine them with AND/OR, and show a broader and a narrower version.','Test the string in the database and adjust field codes.'],
+['Research question: sharpen it','Here is my draft research question: [question]. Is it clear, focused and researchable? Suggest 3 improved versions, and list the variables, population and a suitable method for each.','Discuss with your supervisor.'],
+['Literature review outline','I am writing a literature review on [topic] for [audience]. Suggest a structure with headings, what each section should cover, and 6 search questions I should ask. Do not invent references.','Find and read real sources yourself.'],
+['Summarise a paper I paste','Summarise the text below in 150 words for a library student. Give: aim, method, main findings, limitations. If something is missing, say so instead of guessing.\n\n[paste abstract or text]','Never paste private or licensed full text where it is not allowed.'],
+['Reference service: answer a user','A library user asks: "[question]". Write a polite, short reply that explains where to look (OPAC, databases, reference sources), asks one clarifying question, and does not give a made-up answer.','Check facts and links before sending.'],
+['Information literacy lesson','Plan a 30 minute lesson for [group, e.g. first-year students] on evaluating online sources. Include a starter activity, 3 teaching points, a checklist handout and 5 quiz questions with answers.','Adapt to your students.'],
+['Collection development policy','Draft a one page collection development policy for a [type, e.g. school] library. Include scope, selection criteria, gifts, weeding and review. Use simple language.','Have your head librarian approve it.'],
+['Interview practice','Act as an interviewer for a Librarian BPS-17 interview. Ask me one question at a time on [topic, e.g. cataloguing], wait for my answer, then give short feedback and the key points I missed.','Check facts against your study books.']
+];
+const AIL=[
+['Research discovery',[
+['Google Scholar','https://scholar.google.com','Free','Search papers, books and citations'],
+['Semantic Scholar','https://www.semanticscholar.org','Free','AI-assisted paper search and summaries'],
+['Open Knowledge Maps','https://openknowledgemaps.org','Free','Visual map of a research topic'],
+['CORE','https://core.ac.uk','Free','Search open access papers from repositories'],
+['ResearchRabbit','https://www.researchrabbit.ai','Free plan','Finds related papers from your starting papers'],
+['Connected Papers','https://www.connectedpapers.com','Free limit + paid','Graph of papers related to one paper'],
+['Litmaps','https://www.litmaps.com','Free limit + paid','Citation maps to follow a topic over time'],
+['Inciteful','https://inciteful.xyz','Check site','Finds important papers through citation networks'],
+['Undermind','https://www.undermind.ai','Check site','Deep search for hard-to-find papers'],
+['Iris.ai','https://iris.ai','Check site','Research mapping and paper filtering']]],
+['Library subscription tools (ask your library)',[
+['Scopus AI','https://www.elsevier.com/products/scopus/scopus-ai','Library subscription','AI summaries and answers inside Scopus'],
+['Web of Science Research Assistant','https://clarivate.com','Library subscription','AI help to explore Web of Science results'],
+['Primo Research Assistant','https://exlibrisgroup.com','Library subscription','AI search help in Primo library discovery'],
+['ProQuest Research Assistant','https://www.proquest.com','Library subscription','AI help to find and judge sources in ProQuest'],
+['Dimensions','https://www.dimensions.ai','Free limit + paid','Research database with AI assistant']]],
+['AI for questions and screening',[
+['Elicit','https://elicit.com','Free limit + paid','Screens papers and extracts data for reviews'],
+['Consensus','https://consensus.app','Free limit + paid','Answers research questions from published papers'],
+['scite','https://scite.ai','Paid (trial)','Shows whether citations support or contrast a claim'],
+['NotebookLM','https://notebooklm.google.com','Free tier','Ask questions about your own uploaded documents'],
+['Scholarcy','https://www.scholarcy.com','Check site','Turns papers into short summary cards'],
+['SciSpace','https://typeset.io','Free limit + paid','Explains and summarises papers, chat with a PDF'],
+['ChatPDF','https://www.chatpdf.com','Free limit + paid','Ask questions about a PDF'],
+['Humata','https://www.humata.ai','Check site','Ask questions about your documents']]],
+['General AI assistants',[
+['ChatGPT','https://chatgpt.com','Free limit + paid','General AI chat, writing and explanation'],
+['Claude','https://claude.ai','Free limit + paid','General AI chat, long documents and writing'],
+['Gemini','https://gemini.google.com','Free limit + paid','Google AI assistant'],
+['Microsoft Copilot','https://copilot.microsoft.com','Free limit + paid','Microsoft AI assistant with web search'],
+['Perplexity','https://www.perplexity.ai','Free limit + paid','AI answers with web sources listed']]],
+['Cataloguing and metadata',[
+['Annif','https://annif.org','Free (open source)','Suggests subject headings for documents automatically']]],
+['Open scholarly data and access',[
+['OpenAlex','https://openalex.org','Free','Open catalogue of papers, authors and journals'],
+['Unpaywall','https://unpaywall.org','Free','Finds legal free versions of paywalled papers'],
+['Lens.org','https://www.lens.org','Free limit + paid','Search scholarly works and patents']]],
+['Writing, language and translation',[
+['Grammarly','https://www.grammarly.com','Free limit + paid','Grammar and clarity checks'],
+['Paperpal','https://paperpal.com','Free limit + paid','Academic writing and language checks'],
+['QuillBot','https://quillbot.com','Free limit + paid','Paraphrasing and summarising'],
+['DeepL','https://www.deepl.com','Free limit + paid','High-quality translation'],
+['Google Translate','https://translate.google.com','Free','Quick translation including Urdu and Sindhi']]],
+['Notes, references and analysis',[
+['Zotero','https://www.zotero.org','Free + paid storage','Collect, organise and cite your sources'],
+['Mendeley','https://www.mendeley.com','Free','Reference manager and PDF reader'],
+['VOSviewer','https://www.vosviewer.com','Free','Maps of keywords and citations for bibliometrics'],
+['Publish or Perish','https://harzing.com/resources/publish-or-perish','Free','Citation counts and h-index from databases']]],
+['Plagiarism checks (institution licence)',[
+['Turnitin','https://www.turnitin.com','Institution licence','Similarity checking used by universities'],
+['iThenticate','https://www.ithenticate.com','Institution licence','Similarity check for researchers and journals']]]
+];
+const tid=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let AIADM='',AIEDIT=false;
+const hiddenT=()=>ld('hiddenTools',[]);
+R.ai=()=>{
+  const tab=S.aitab||'ask',T3=[['ask','Ask'],['prompts','Prompts'],['links','Links']];
+  shell(titleOf('ai'),`<div class="seg" role="group" id="aitb">${T3.map(t=>`<button data-t="${t[0]}" aria-pressed="${t[0]===tab}">${t[1]}</button>`).join('')}</div><div id="aib" style="margin-top:12px"></div>`,'ai');
+  $$('#aitb button').forEach(b=>b.onclick=()=>{S.aitab=b.dataset.t;R.ai()});
+  if(tab==='ask')aiAsk();else if(tab==='prompts')aiPrompts();else{aiLinks();aiCfg()}
 };
+function aiPrompts(){
+  $('#aib').innerHTML=`<p class="lead">Ready prompts to copy into ChatGPT, Claude, Gemini or any AI chat. Replace the [brackets] with your details.</p><div class="card" style="border-inline-start:5px solid #E65100"><b>Use AI carefully</b><ul style="margin:6px 0 0;padding-inline-start:20px;font-size:14px"><li>AI can invent facts and references. Check every reference and number yourself.</li><li>Do not paste personal data, user records or licensed full texts.</li><li>Follow your institution’s rules on AI use.</li></ul></div>${AIP.map((p,i)=>`<div class="card ctile" style="--tc:#6A1B9A;margin-top:10px"><h3 style="margin:0 0 4px;font-size:16px">${esc(p[0])}</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:13.5px/1.5 inherit;margin:6px 0;background:var(--green-soft);border-radius:10px;padding:10px">${esc(p[1])}</pre><div class="muted" style="font-size:12.5px">${esc(p[2])}</div><button class="btn alt" data-cp="${i}" style="margin-top:8px;min-height:38px">Copy prompt</button></div>`).join('')}`;
+  $$('[data-cp]').forEach(b=>b.onclick=async()=>{const t=AIP[+b.dataset.cp][1];try{await navigator.clipboard.writeText(t);toast('Copied.')}catch(e){const r=document.createRange();r.selectNodeContents(b.parentNode.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Selected. Press copy.')}});
+}
+function aiLinks(){
+  const hid=new Set(hiddenT()),edit=!!AIADM&&AIEDIT;
+  const rowH=(l,i)=>{const id=tid(l[0]),h=hid.has(id);return `<div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);${i?'border-top:1px solid var(--line);':''}${h?'opacity:.5;':''}"><div style="padding:10px 12px;min-width:0"><a href="${l[1]}" target="_blank" rel="noopener noreferrer" style="font-weight:700;font-size:15px;overflow-wrap:anywhere">${esc(l[0])}</a><div style="font-size:12px;margin-top:2px;color:${/^Free/.test(l[2])?'var(--ok)':'#E65100'};font-weight:600">${esc(l[2])}</div></div><div style="padding:10px 12px;font-size:13.5px;min-width:0;overflow-wrap:anywhere;border-inline-start:1px solid var(--line)">${esc(l[3])}${edit?`<div><button class="btn alt" data-hd="${id}" style="min-height:32px;padding:2px 10px;margin-top:6px;font-size:12.5px">${h?'Show again':'Hide'}</button></div>`:''}</div></div>`};
+  const groups=AIL.map(g=>[g[0],g[1].filter(l=>edit||!hid.has(tid(l[0])))]).filter(g=>g[1].length);
+  $('#aib').innerHTML=`<p class="lead">AI and research tools on other websites. Tap a tool name to open it in a new tab.</p>${edit?'<div class="card" style="border-inline-start:5px solid #C62828"><b>Owner mode</b><div class="muted" style="font-size:13px">Tap Hide on tools you do not need, then Save for everyone.</div><div class="row" style="margin-top:8px"><button class="btn" id="hsv" style="min-height:38px">Save for everyone</button><button class="btn alt" id="hlk" style="min-height:38px">Lock</button></div><p class="err" id="herr" role="alert"></p></div>':''}${groups.map(g=>`<h3 style="margin:14px 0 6px">${esc(g[0])}</h3><div class="card" style="padding:0;overflow:hidden"><div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#1565C0;color:#fff;font-weight:600;font-size:13px"><div style="padding:8px 12px">AI tool</div><div style="padding:8px 12px">Purpose</div></div>${g[1].map(rowH).join('')}</div>`).join('')}<p class="note">These are other companies’ websites and some links were not opened one by one. Plans, prices and free limits change, so check each site before you rely on it. Do not enter personal or confidential data. Free and Paid labels come from a 2026 review and may be out of date.</p>${AIADM?'':'<button class="btn alt block" id="ow" style="margin-top:8px;min-height:36px;font-size:13px">Owner access</button><div id="owp"></div>'}`;
+  const ow=$('#ow');
+  if(ow)ow.onclick=()=>{ow.hidden=true;$('#owp').innerHTML=`<form id="owf" class="card"><label for="owk" style="margin-top:0">Admin key</label><input type="password" id="owk" autocomplete="off"><p class="err" id="owe" role="alert"></p><button class="btn block" style="margin-top:10px">Unlock</button><p class="note">Only the owner has this key. It is not saved.</p></form>`;
+    $('#owf').onsubmit=async e=>{e.preventDefault();const er=$('#owe'),k=$('#owk').value;if(!SYNC_URL){er.textContent='Owner access needs the live site with the online sheet connected.';return}
+      try{const r=await fetch(SYNC_URL+'?key='+encodeURIComponent(k)),j=await r.json();if(j.error){er.textContent='Wrong admin key.';return}AIADM=k;AIEDIT=true;$('#owk').value='';aiLinks()}catch(x){er.textContent='Could not reach the sheet. Try again.'}}};
+  $$('[data-hd]').forEach(b=>b.onclick=()=>{const h=new Set(hiddenT());h.has(b.dataset.hd)?h.delete(b.dataset.hd):h.add(b.dataset.hd);sv('hiddenTools',[...h]);aiLinks()});
+  const sv2=$('#hsv');if(sv2)sv2.onclick=async()=>{sv2.disabled=true;sv2.textContent='Saving…';const r=await api({type:'cfgset',key:AIADM,hidden:hiddenT()});if(r.ok){toast('Saved for everyone.');aiLinks()}else{$('#herr').textContent=r.error==='locked'?'Too many wrong tries. Wait 15 minutes.':r.error==='net'?'Could not reach the sheet. Try again.':'Not saved. The admin key or the script is not correct.';sv2.disabled=false;sv2.textContent='Save for everyone'}};
+  const lk=$('#hlk');if(lk)lk.onclick=()=>{AIADM='';AIEDIT=false;aiLinks()};
+}
+async function aiCfg(){if(!SYNC_URL||aiCfg.done)return;aiCfg.done=1;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);const r=await fetch(SYNC_URL+'?cfg=1',{signal:c.signal});clearTimeout(t);const j=await r.json();if(j&&Array.isArray(j.hidden)){const o=JSON.stringify(hiddenT()),n=JSON.stringify(j.hidden);if(o!==n){sv('hiddenTools',j.hidden);if(S.aitab==='links'&&!AIEDIT&&$('#aib'))aiLinks()}}}catch(e){aiCfg.done=0}}
+
 R.collab=()=>{
   shell(titleOf('collab'),`<h2>Inter Library Loan</h2><p class="lead">Borrow from another library. Choose the city first, then the library. ILL is a paid service.</p>
    <div class="card"><label for="city" style="margin-top:0">City</label><select id="city">${Object.keys(CITIES).map(c=>`<option>${c}</option>`).join('')}</select>
@@ -1766,8 +1861,8 @@ window.addEventListener('hashchange',route);
 route();
 
 /* ---------- update alerts ---------- */
-const APP_VER='2026.12.15-2';
-const CHANGES=['New book: The Complete Librarian\u2019s Interview Preparation (66 questions) in Reading Mode, with 67 practice MCQs.','Fixed: the Forgot password button did nothing for accounts saved only on this phone.','Classification System is now a normal tile at the end of the home grid.','Colourful home: every module has its own colour.','New: Classification System (DDC 23 classifier, catalogue search across Open Library, Library of Congress, Wikidata, Google Books and Crossref, number checks), study tools (flashcards, review of missed questions, timed test, study plan, citation helper), dark mode and text size, and Compass links in the AI tab.','Compass: 228 practice questions, mock interview, bookmarks and notes, WhatsApp share, question of the day with streak, and the app now opens offline after the first visit.','New book: The Librarian\u2019s Compass, 57 lectures with interview-ready answers, comparison tables and revision notes. Open Books and tap Read now.','Sign in on any phone with your email and password. Forgot password sends a code to your email.','My Account now opens with Sign up and Sign in options.','Workshops, certificate courses and applications are now inside your account. Create an account or sign in to see them.','Add a profile picture to My Account. It also fills your resume photo.','Sign in with your email and password. Fill your details once and they are saved on this device.','Certificates are now issued in My Account after you attend a workshop and pass the exam with 80% or more. New modern certificate design.','Resume builder: 4 templates, colour choices, photo upload, objective templates, review, and PDF or image download.','My Account: save your name, contact numbers, education, skills and experience once.','Navigation Hub is the second screen, with all MCQs in one practice tab.','Readable Khattak book and new careers listings.'];
+const APP_VER='2026.12.15-3';
+const CHANGES=['AI Tools tab: Ask, ready prompts to copy, and links to AI research tools.','New book: The Complete Librarian\u2019s Interview Preparation (66 questions) in Reading Mode, with 67 practice MCQs.','Fixed: the Forgot password button did nothing for accounts saved only on this phone.','Classification System is now a normal tile at the end of the home grid.','Colourful home: every module has its own colour.','New: Classification System (DDC 23 classifier, catalogue search across Open Library, Library of Congress, Wikidata, Google Books and Crossref, number checks), study tools (flashcards, review of missed questions, timed test, study plan, citation helper), dark mode and text size, and Compass links in the AI tab.','Compass: 228 practice questions, mock interview, bookmarks and notes, WhatsApp share, question of the day with streak, and the app now opens offline after the first visit.','New book: The Librarian\u2019s Compass, 57 lectures with interview-ready answers, comparison tables and revision notes. Open Books and tap Read now.','Sign in on any phone with your email and password. Forgot password sends a code to your email.','My Account now opens with Sign up and Sign in options.','Workshops, certificate courses and applications are now inside your account. Create an account or sign in to see them.','Add a profile picture to My Account. It also fills your resume photo.','Sign in with your email and password. Fill your details once and they are saved on this device.','Certificates are now issued in My Account after you attend a workshop and pass the exam with 80% or more. New modern certificate design.','Resume builder: 4 templates, colour choices, photo upload, objective templates, review, and PDF or image download.','My Account: save your name, contact numbers, education, skills and experience once.','Navigation Hub is the second screen, with all MCQs in one practice tab.','Readable Khattak book and new careers listings.'];
 (function(){
   let pend=null;
   const dismiss=()=>{if(pend){pend.remove();pend=null}sv('seenver',APP_VER);askUse()};
